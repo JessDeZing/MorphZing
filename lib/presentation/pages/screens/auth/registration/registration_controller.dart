@@ -92,10 +92,10 @@ class RegistrationController extends GetxController {
   // Gallery uses FilePicker (same as journal + profile); ImagePicker gallery is broken here
   pickImageFromGallery() async {
     _isLoading.value = true;
-    final result = await FilePicker.platform.pickFiles(type: FileType.image);
+    final result = await FilePicker.pickFile(type: FileType.image);
     Get.back();
     _isLoading.value = false;
-    final path = result?.files.single.path;
+    final path = result?.path;
     if (path == null) return;
     final cropped = await cropProfilePhoto(path);
     if (cropped == null) return;

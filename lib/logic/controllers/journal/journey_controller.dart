@@ -35,7 +35,7 @@ class JourneyController extends GetxController {
   RxInt indexSlide = 0.obs;
   File? drawFile;
   RxString uploadedFileDirectory = ''.obs;
-  FilePickerResult? uploadFile;
+  PlatformFile? uploadFile;
   TextEditingController webLinkController = TextEditingController();
   TextEditingController locationController = TextEditingController();
   RxString webLinkText = RxString("");
@@ -65,14 +65,14 @@ class JourneyController extends GetxController {
   pickFile() async {
     debugPrint('START');
 
-    uploadFile = await FilePicker.platform.pickFiles(
+    uploadFile = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: ['pdf', 'doc', 'docx', 'txt'],
     );
     if (uploadFile == null) return;
 
     // Open single file
-    documentFile = uploadFile!.files.first;
+    documentFile = uploadFile!;
     // openFile(opendedFile!);
 
     docFile(await saveFilePermanently(documentFile!));
@@ -119,12 +119,11 @@ class JourneyController extends GetxController {
 
   Future<void> pickMultipleImages() async {
     try {
-      final result = await FilePicker.platform.pickFiles(
+      final result = await FilePicker.pickFiles(
         type: FileType.image,
-        allowMultiple: true,
       );
-      if (result == null || result.files.isEmpty) return;
-      final newPhotos = result.files
+      if (result.isEmpty) return;
+      final newPhotos = result
           .where((f) => f.path != null)
           .map((f) => Photo(file: File(f.path!)))
           .toList();

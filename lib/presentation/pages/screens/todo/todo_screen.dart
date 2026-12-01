@@ -155,12 +155,12 @@ class _TodoScreenState extends State<TodoScreen>
 
   Future<void> _importTasks() async {
     try {
-      final result = await FilePicker.platform.pickFiles(
+      final result = await FilePicker.pickFile(
         type: FileType.custom,
         allowedExtensions: ['csv'],
       );
-      if (result == null || result.files.single.path == null) return;
-      final file = File(result.files.single.path!);
+      if (result == null || result.path == null) return;
+      final file = File(result.path!);
       final csvStr = await file.readAsString();
       final lines = csvStr.split('\n').where((l) => l.trim().isNotEmpty).toList();
       if (lines.isEmpty) return;

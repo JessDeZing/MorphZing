@@ -91,16 +91,15 @@ class ProfileController extends GetxController {
 
   pickImageFromGallery() async {
     loading(true);
-    final result = await FilePicker.platform.pickFiles(
+    final result = await FilePicker.pickFile(
       type: FileType.image,
-      allowMultiple: false,
     );
-    if (result == null || result.files.isEmpty) {
+    if (result == null || result.path == null) {
       loading(false);
       return;
     }
 
-    final cropped = await cropProfilePhoto(result.files.single.path!);
+    final cropped = await cropProfilePhoto(result.path!);
     loading(false);
     if (cropped == null) return;
     currentImage = cropped;
